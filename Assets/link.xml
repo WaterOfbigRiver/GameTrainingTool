@@ -1,0 +1,21 @@
+<!--
+  IL2CPP / 托管代码裁剪保护（计划 6.4-2 的风险兜底）。
+
+  背景：Windows IL2CPP 出包尚未验证，两类代码在"编辑器能跑、裁剪后翻车"上风险最高：
+    1) 反射构造：测试框架 TestHarness 用 Activator.CreateInstance 实例化 [TestFixture]；
+    2) 序列化：GameSettings / SessionCollection 等模型走 JsonUtility，
+       字段只被反射读写，裁剪器看不到引用就会把字段（乃至整个类型）剔掉，表现为"读档丢字段"。
+
+  本工程体量很小（十余个程序集、几万行），这里直接按程序集整体保留，代价远小于定位裁剪事故。
+  若后续确需减包，可改成按 type 精确保留（保留反射构造的测试类与所有序列化模型即可）。
+-->
+<linker>
+  <assembly fullname="FPS_Training.Boot" preserve="all" />
+  <assembly fullname="FPS_Training.Core" preserve="all" />
+  <assembly fullname="FPS_Training.Data" preserve="all" />
+  <assembly fullname="FPS_Training.Debugging" preserve="all" />
+  <assembly fullname="FPS_Training.Features" preserve="all" />
+  <assembly fullname="FPS_Training.Training" preserve="all" />
+  <assembly fullname="FPS_Training.UI" preserve="all" />
+  <!-- FPS_Training.Tests 为 Editor-only（includePlatforms: Editor），不参与出包，故无需在此保留 -->
+</linker>

@@ -1,0 +1,47 @@
+# ===== Unity 生成目录（不入库） =====
+/Library/
+/Temp/
+/Obj/
+/Build/
+/Builds/
+/Logs/
+/UserSettings/
+
+# ===== 解决方案 / 工程文件（由 Unity 生成） =====
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# ===== IDE / 编辑器 =====
+.vs/
+.idea/
+*.swp
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Agent 内部数据（非项目源码） =====
+.codebuddy/
+
+# ===== Unity / Mono 崩溃 dump（不入库） =====
+mono_crash*.blob
+mono_crash.mem.*.blob
+
+# ===== 构建脚本临时注入（由 build_web.sh 生成、退出时清理；桌面构建启动时也清理） =====
+Assets/csc.rsp
+Assets/csc.rsp.meta
+/obj/
+
+# ===== IDE 辅助目录（不入库） =====
+.trae/

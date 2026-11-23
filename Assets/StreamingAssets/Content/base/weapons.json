@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "weapons": [
+    {
+      "id": "pistol",
+      "category": "Pistol",
+      "mode": "Semi",
+      "ballistics": {
+        "fireRateRpm": 360, "baseDamage": 34,
+        "recoilPattern": "climb", "recoilPitchDeg": 1.2, "recoilYawDeg": 0.4,
+        "recoilRecoverPerSec": 7.0, "maxRecoilDeg": 6.0,
+        "stability": 0.85, "swayAmplitudeDeg": 0.5025, "swayFrequency": 1.5,
+        "spreadDeg": 0.35, "pelletSpreadDeg": 0.0, "effectiveRange": 60.0,
+        "magSize": 7, "reloadSec": 1.2,
+        "headshotMultiplier": 2.6, "torsoMultiplier": 1.0, "limbMultiplier": 0.6,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "手枪", "skinId": "default" }
+    },
+    {
+      "id": "smg",
+      "category": "Smg",
+      "mode": "Auto",
+      "ballistics": {
+        "fireRateRpm": 900, "baseDamage": 22,
+        "recoilPattern": "random", "recoilPitchDeg": 4.0, "recoilYawDeg": 2.6,
+        "recoilRecoverPerSec": 7.5, "maxRecoilDeg": 5.0,
+        "stability": 0.75, "swayAmplitudeDeg": 0.7375, "swayFrequency": 1.5,
+        "spreadDeg": 0.55, "pelletSpreadDeg": 0.0, "effectiveRange": 45.0,
+        "magSize": 30, "reloadSec": 1.8,
+        "headshotMultiplier": 2.2, "torsoMultiplier": 1.0, "limbMultiplier": 0.55,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "冲锋枪", "skinId": "default" }
+    },
+    {
+      "id": "rifle",
+      "category": "AssaultRifle",
+      "mode": "Burst",
+      "burstCount": 3,
+      "ballistics": {
+        "fireRateRpm": 700, "baseDamage": 28,
+        "recoilPattern": "random", "recoilPitchDeg": 7.0, "recoilYawDeg": 4.6,
+        "recoilRecoverPerSec": 5.5, "maxRecoilDeg": 13.0,
+        "stability": 0.7, "swayAmplitudeDeg": 0.855, "swayFrequency": 1.5,
+        "spreadDeg": 0.5, "pelletSpreadDeg": 0.0, "effectiveRange": 120.0,
+        "magSize": 30, "reloadSec": 2.0,
+        "headshotMultiplier": 2.5, "torsoMultiplier": 1.0, "limbMultiplier": 0.6,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "突击步枪", "skinId": "default" }
+    },
+    {
+      "id": "machinegun",
+      "category": "MachineGun",
+      "mode": "Auto",
+      "ballistics": {
+        "fireRateRpm": 1000, "baseDamage": 26,
+        "recoilPattern": "random", "recoilPitchDeg": 7.5, "recoilYawDeg": 5.0,
+        "recoilRecoverPerSec": 5.5, "maxRecoilDeg": 9.0,
+        "stability": 0.4, "swayAmplitudeDeg": 1.56, "swayFrequency": 1.5,
+        "spreadDeg": 1.2, "pelletSpreadDeg": 0.0, "effectiveRange": 100.0,
+        "magSize": 75, "reloadSec": 3.2,
+        "headshotMultiplier": 2.0, "torsoMultiplier": 1.0, "limbMultiplier": 0.55,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "机枪", "skinId": "default" }
+    },
+    {
+      "id": "sniper",
+      "category": "Sniper",
+      "mode": "Semi",
+      "ballistics": {
+        "fireRateRpm": 150, "baseDamage": 70,
+        "recoilPattern": "climb", "recoilPitchDeg": 4.0, "recoilYawDeg": 0.5,
+        "recoilRecoverPerSec": 9.0, "maxRecoilDeg": 5.0,
+        "stability": 0.95, "swayAmplitudeDeg": 0.2675, "swayFrequency": 1.5,
+        "spreadDeg": 0.05, "pelletSpreadDeg": 0.0, "effectiveRange": 400.0,
+        "magSize": 5, "reloadSec": 2.8,
+        "headshotMultiplier": 4.0, "torsoMultiplier": 1.0, "limbMultiplier": 0.5,
+        "abdomenDamageOverride": 50.0, "armDamageOverride": 30.0, "legDamageOverride": 40.0,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "狙击枪", "skinId": "default" }
+    },
+    {
+      "id": "shotgun",
+      "category": "Shotgun",
+      "mode": "Semi",
+      "ballistics": {
+        "fireRateRpm": 150, "baseDamage": 12,
+        "recoilPattern": "climb", "recoilPitchDeg": 3.5, "recoilYawDeg": 0.8,
+        "recoilRecoverPerSec": 8.0, "maxRecoilDeg": 8.0,
+        "stability": 0.8, "swayAmplitudeDeg": 0.62, "swayFrequency": 1.5,
+        "spreadDeg": 0.0, "pelletSpreadDeg": 6.0, "effectiveRange": 25.0,
+        "magSize": 10, "reloadSec": 2.5,
+        "headshotMultiplier": 2.0, "torsoMultiplier": 1.0, "limbMultiplier": 0.7,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "appearance": { "displayName": "霰弹枪", "skinId": "default" }
+    },
+    {
+      "id": "knife",
+      "category": "Knife",
+      "mode": "Semi",
+      "ballistics": {
+        "fireRateRpm": 100, "baseDamage": 55,
+        "recoilPattern": "climb", "recoilPitchDeg": 0.0, "recoilYawDeg": 0.0,
+        "recoilRecoverPerSec": 20.0, "maxRecoilDeg": 0.0,
+        "stability": 1.0, "swayAmplitudeDeg": 0.0, "swayFrequency": 1.5,
+        "spreadDeg": 0.0, "pelletSpreadDeg": 0.0, "effectiveRange": 2.5,
+        "magSize": 0, "reloadSec": 0.0,
+        "headshotMultiplier": 2.0, "torsoMultiplier": 1.0, "limbMultiplier": 0.8,
+        "movementInaccuracy": 1.0, "adsScale": 1.0,
+        "damageFalloffStartM": 0.0, "damageFalloffMinRatio": 1.0,
+        "allowMovingShoot": true, "armorPenetration": 0.0
+      },
+      "melee": {
+        "enabled": true, "range": 2.5, "cooldownSec": 0.0,
+        "lungeDistance": 1.0, "lungeSec": 0.12,
+        "comboCount": 3, "comboWindowSec": 0.6, "comboHeavyMultiplier": 1.6
+      },
+      "appearance": { "displayName": "匕首", "skinId": "default" }
+    }
+  ]
+}

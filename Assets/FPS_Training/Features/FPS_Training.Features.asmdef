@@ -1,0 +1,18 @@
+{
+    "name": "FPS_Training.Features",
+    "rootNamespace": "FPS_Training.Features",
+    "references": [
+        "FPS_Training.Training",
+        "FPS_Training.Core",
+        "FPS_Training.Data"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,23 @@
+{
+    "name": "FPS_Training.Editor",
+    "rootNamespace": "FPS_Training.Editor",
+    "references": [
+        "FPS_Training.Boot",
+        "FPS_Training.UI",
+        "FPS_Training.Features",
+        "FPS_Training.Training",
+        "FPS_Training.Core",
+        "FPS_Training.Data"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

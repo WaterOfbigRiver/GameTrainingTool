@@ -1,0 +1,25 @@
+{
+    "name": "FPS_Training.Tests",
+    "rootNamespace": "FPS_Training.Tests",
+    "references": [
+        "FPS_Training.Debugging",
+        "FPS_Training.Data",
+        "FPS_Training.Core",
+        "FPS_Training.Features",
+        "FPS_Training.Training",
+        "FPS_Training.UI",
+        "FPS_Training.Boot",
+        "UnityEditor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

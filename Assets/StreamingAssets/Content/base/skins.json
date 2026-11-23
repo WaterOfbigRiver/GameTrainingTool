@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "skins": [
+    {
+      "id": "builtin_swat",
+      "category": "character",
+      "displayName": "特警套装",
+      "author": "FPS_Training",
+      "character": {
+        "tint": "#2a3b4c"
+      }
+    },
+    {
+      "id": "builtin_gold",
+      "category": "weapon",
+      "displayName": "黄金枪械",
+      "author": "FPS_Training",
+      "weapon": {
+        "skinId": "gold"
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "_说明": [
+    "本文件是【注释模板】（游戏不会读取，仅供复制参考）。",
+    "自定义地图三步：① 复制本文件并重命名为 maps.json → ② 修改地图参数 → ③ 重启游戏即生效。",
+    "maps.json 一旦存在，将整体接管内置地图库（内置 9 条 = 标准/综合两布局 + 3 张新地图 + 4 套模板）；",
+    "文件缺失/损坏/version 不符时自动回落内置库并告警，绝不黑屏。",
+    "JSON 不支持注释：写入 maps.json 前请删除所有 \"_说明\" 字段。"
+  ],
+  "version": 1,
+  "maps": [
+    {
+      "id": "my_arena",
+      "displayName": "我的竞技场",
+      "description": "一句话说明布局（训练库地图下拉会显示这两项）",
+      "author": "你的名字",
+      "modes": "comprehensive,skirmish",
+      "props": [
+        {
+          "kind": "cover",
+          "motion": "static",
+          "speed": 0,
+          "range": 0,
+          "angle": 0,
+          "dist": 16,
+          "faceCenter": false,
+          "size": [5, 1.2, 1]
+        },
+        {
+          "kind": "vehicle",
+          "motion": "patrol",
+          "speed": 5,
+          "range": 14,
+          "angle": 90,
+          "dist": 24,
+          "faceCenter": false,
+          "size": [4, 1.1, 2.2]
+        },
+        {
+          "kind": "window",
+          "motion": "static",
+          "angle": -90,
+          "dist": 22,
+          "faceCenter": true,
+          "size": [4.2, 2.4, 0.5]
+        }
+      ],
+      "scatter": [
+        { "kind": "tree", "minDist": 10, "maxDist": 34, "count": 14, "size": [0.8, 3, 0.8] },
+        { "kind": "rock", "minDist": 12, "maxDist": 38, "count": 10, "size": [2, 1.6, 2] }
+      ]
+    }
+  ],
+  "_字段说明": {
+    "kind 可选值(15种)": "cover=矮墙 obstacle=石柱 house=房屋 vehicle=车辆(可坐) horse=马(巡环) crate=木箱(可爬) stairs=楼梯 mound=土丘 slope=坡 window=窗墙 crevice=夹缝 crater=弹坑 pit=地坑 tree=树 rock=岩石",
+    "motion 可选值": "static=静止 patrol=直线往返(仅 vehicle/horse) circular=绕环(仅 vehicle/horse)",
+    "angle": "方位角(度)：0=玩家正前，顺时针为正，180=正后方",
+    "dist": "距玩家出生点距离(米)；小于 2 的条目会被出生点护栏拒绝",
+    "faceCenter": "true=正面朝向玩家（窗墙/夹缝推荐）；false=朝向 angle 方向",
+    "size": "[x, y, z] 米",
+    "scatter": "环形散布：minDist~maxDist 米环带内均匀撒 count 个（布局种子固定，同版本可复现）",
+    "modes": "适用模式白名单（逗号分隔，可省略）。留空/删掉本行 = 全模式通用；填了则只出现在这些模式的地图下拉里。可选 modeId：static flick track longrange reflex comprehensive hostage skirmish",
+    "内置模板": "arena_template(对称竞技场) town_template(城镇窄巷) field_template(野战起伏) minimal_template(近空白场)——可把内置库条目整段复制过来改参数",
+    "绑定到场景": "在 scenarios.json 对应场景条目加 \"mapId\": \"my_arena\"，开局即用该地图",
+    "性能护栏": "单图环境物建议 ≤200（超过会告警）；同屏训练靶上限另有独立控制"
+  }
+}

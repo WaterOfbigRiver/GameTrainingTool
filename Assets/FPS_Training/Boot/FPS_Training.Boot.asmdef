@@ -1,0 +1,22 @@
+{
+    "name": "FPS_Training.Boot",
+    "rootNamespace": "FPS_Training.Boot",
+    "references": [
+        "FPS_Training.UI",
+        "FPS_Training.Features",
+        "FPS_Training.Training",
+        "FPS_Training.Core",
+        "FPS_Training.Data",
+        "FPS_Training.Debugging",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

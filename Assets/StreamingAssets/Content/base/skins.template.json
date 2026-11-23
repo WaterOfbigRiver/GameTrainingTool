@@ -1,0 +1,47 @@
+{
+  "_说明": "皮肤包模板：复制本文件为 skins.json 即可生效。详见《皮肤换装系统设计文档》§3/§9。",
+  "_规则": [
+    "version 必须为 1；单条皮肤非法只跳过该条，不整包作废；资源缺失回落默认并告警。",
+    "皮肤 id 必须同时在同包 manifest.json 的 provides 中声明，否则整包被拒。",
+    "皮肤只能引用视觉资源（预制体/材质/贴图/颜色/尺寸），严禁影响判定性字段。",
+    "tint 用 #RRGGBB 或 #RRGGBBAA；sizeScale 范围 [0.5, 2.0]；贴图尺寸强制 2 的幂且 ≤ 2048。"
+  ],
+  "version": 1,
+  "skins": [
+    {
+      "id": "my_pack_swat_template",
+      "category": "character",
+      "displayName": "示例·人物皮肤",
+      "author": "YourName",
+      "character": {
+        "headPrefab": "Skin/Character/my_pack_swat/Head",
+        "torsoPrefab": "Skin/Character/my_pack_swat/Torso",
+        "limbPrefab": "Skin/Character/my_pack_swat/Limb",
+        "clothingMaterial": "Skin/Character/my_pack_swat/Cloth",
+        "tint": "#2a3b4c",
+        "sizeScale": 1.0
+      }
+    },
+    {
+      "id": "my_pack_gold_template",
+      "category": "weapon",
+      "displayName": "示例·枪械皮肤",
+      "author": "YourName",
+      "weapon": {
+        "skinId": "gold",
+        "viewModelPrefab": "Skin/Weapon/my_pack_gold/Rifle",
+        "material": "Skin/Weapon/my_pack_gold/Material"
+      }
+    },
+    {
+      "id": "my_pack_helmet_template",
+      "category": "accessory",
+      "displayName": "示例·配件皮肤",
+      "author": "YourName",
+      "accessory": {
+        "slot": "headgear",
+        "prefab": "Skin/Accessory/headgear/my_pack_helmet"
+      }
+    }
+  ]
+}

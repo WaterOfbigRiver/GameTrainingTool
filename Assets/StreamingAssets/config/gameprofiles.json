@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "profiles": [
+    {
+      "gameId": "cs2",
+      "displayName": "CS2",
+      "fovSuggested": 90,
+      "cmPer360Suggested": 50.0,
+      "recommendedPlanId": "plan_advanced",
+      "defaultScenario": { "targetSpeed": 0, "targetCount": 0, "spawnArcHalfDeg": 0, "durationSec": 0, "difficulty": 0 }
+    },
+    {
+      "gameId": "apex",
+      "displayName": "Apex 英雄",
+      "fovSuggested": 100,
+      "cmPer360Suggested": 36.0,
+      "recommendedPlanId": "plan_advanced",
+      "defaultScenario": { "targetSpeed": 0, "targetCount": 0, "spawnArcHalfDeg": 0, "durationSec": 0, "difficulty": 0 }
+    },
+    {
+      "gameId": "valorant",
+      "displayName": "VALORANT",
+      "fovSuggested": 103,
+      "cmPer360Suggested": 55.0,
+      "recommendedPlanId": "plan_beginner",
+      "defaultScenario": { "targetSpeed": 0, "targetCount": 0, "spawnArcHalfDeg": 0, "durationSec": 0, "difficulty": 0 }
+    },
+    {
+      "gameId": "deltaforce",
+      "displayName": "三角洲行动",
+      "fovSuggested": 103,
+      "cmPer360Suggested": 42.0,
+      "recommendedPlanId": "plan_advanced",
+      "defaultScenario": { "targetSpeed": 0, "targetCount": 0, "spawnArcHalfDeg": 45, "durationSec": 0, "difficulty": 0 }
+    }
+  ]
+}

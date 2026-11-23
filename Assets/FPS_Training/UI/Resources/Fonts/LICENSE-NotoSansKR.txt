@@ -1,0 +1,33 @@
+思源黑体 KR（Source Han Sans KR / Noto Sans KR，韩文语言版，含谚文）
+================================================================
+来源：「免费商用字体/17_NotoSansKR.zip」
+文件：NotoSansKR-Regular.otf / NotoSansKR-Bold.otf / NotoSansKR-Medium.otf
+用途：字体套「韩文黑体」（UITheme.FontPacks id=kr_sans，正文/标题/HUD 三角色）。
+      定位：UI 语言为韩文时的专用套（五套主套均无谚文字形）；切语言时由
+      UITheme.EnsurePackSupports 自动联动。注意：KR 字集不含简化汉字，
+      简中文案在本套下缺字——联动逻辑会在语言切离韩文时自动切回默认套。
+授权：SIL Open Font License, Version 1.1（全文见下）
+
+Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font
+Name 'Source'. Source is a trademark of Adobe in the United States
+and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved

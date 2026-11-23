@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "plans": [
+    {
+      "id": "plan_beginner", "name": "新手每日热身", "description": "5 分钟基础热身，适合每日开机后快速进入状态", "difficulty": 1,
+      "steps": [
+        { "modeId": "static", "durationSec": 120 },
+        { "modeId": "flick", "durationSec": 180 }
+      ]
+    },
+    {
+      "id": "plan_advanced", "name": "进阶专项", "description": "10 分钟进阶训练，强化跟枪与甩枪", "difficulty": 3,
+      "steps": [
+        { "modeId": "flick", "durationSec": 180 },
+        { "modeId": "track", "durationSec": 240 },
+        { "modeId": "longrange", "durationSec": 180 }
+      ]
+    },
+    {
+      "id": "plan_building", "name": "进阶·建筑攻坚", "description": "跟枪热身→建筑实战→甩枪→远距，实战夹在中段保持手感多样", "difficulty": 3,
+      "steps": [
+        { "modeId": "track", "durationSec": 180 },
+        { "modeId": "comprehensive", "durationSec": 150,
+          "overrideKeys": ["TargetCount", "TargetSize", "TargetSpeed", "SpawnDistance"],
+          "overrideValues": [16, 0.7, 5, 26] },
+        { "modeId": "flick", "durationSec": 120 },
+        { "modeId": "longrange", "durationSec": 120 }
+      ]
+    },
+    {
+      "id": "plan_pro", "name": "青训高强度", "description": "20 分钟高强度训练，面向青训苗子", "difficulty": 5,
+      "steps": [
+        { "modeId": "flick", "durationSec": 300 },
+        { "modeId": "track", "durationSec": 420 },
+        { "modeId": "longrange", "durationSec": 480 }
+      ]
+    }
+  ]
+}

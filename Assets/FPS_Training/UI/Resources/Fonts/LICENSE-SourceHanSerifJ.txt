@@ -1,0 +1,32 @@
+思源宋体 J（Source Han Serif J，日文语言版，全字集含简繁韩字形）
+================================================================
+来源：「免费商用字体/07_SourceHanSerifJ.zip」（OTF/Japanese/）
+文件：SourceHanSerifJ-Regular.otf / SourceHanSerifJ-Bold.otf / SourceHanSerifJ-Medium.otf
+用途：正式字体套「日式明朝」（UITheme.FontPacks id=jpserif，正文/标题/HUD 三角色）。
+      同一设计另有思源宋体 SC（09 zip，简中语言版），J 版默认字形为日文惯例变体
+      （骨/直/关等写法与简中不同，视觉差异明显且全字集不缺简中字）。
+授权：SIL Open Font License, Version 1.1（全文见下）
+
+Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font
+Name 'Source'. Source is a trademark of Adobe in the United States
+and/or other countries.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font
+creation efforts of academic and linguistic communities, and to
+provide a free and open framework in which fonts may be shared and
+improved in partnership with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
