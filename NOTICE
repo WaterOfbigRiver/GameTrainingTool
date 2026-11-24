@@ -1,0 +1,96 @@
+FPS Training Tool
+=================
+
+Project copyright belongs to the respective contributors.
+The project source code and original project assets are licensed under
+GNU General Public License v3.0 only (GPL-3.0-only). See LICENSE.
+
+Distributions of the project or modified versions must provide the
+corresponding source code and build instructions under GPL-3.0-only.
+This file does not replace the license notices stored beside bundled assets.
+
+Unity
+-----
+Unity Editor, Unity build modules, Unity runtime components, and Unity
+packages are not licensed under this project's GPL. Their installation and
+use remain subject to Unity's own terms. The Linux toolchain package is an
+official Unity package dependency; it is not vendored in this repository.
+
+Bundled fonts
+-------------
+The fonts below remain under SIL Open Font License 1.1 (OFL-1.1), not the
+project GPL. Full license texts are in
+Assets/FPS_Training/UI/Resources/Fonts/.
+
+Upstream projects:
+- Source Han Sans: https://github.com/adobe-fonts/source-han-sans
+- Noto CJK: https://github.com/notofonts/noto-cjk
+- Source Han Serif: https://github.com/adobe-fonts/source-han-serif
+
+Version strings below were read from the bundled font name tables. SHA-256
+values identify the exact copies distributed by this repository. The original
+upstream downloads have not been independently re-verified, so this notice
+does not claim that the binaries are unmodified upstream releases.
+
+1. Noto Sans CJK SC and Noto Sans TC, version 2.004
+   Copyright 2014-2021 Adobe (http://www.adobe.com/).
+   License: LICENSE-SourceHanSans.txt
+   Files and SHA-256:
+   - NotoSansCJKsc-Regular.otf
+     2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b
+   - NotoSansCJKsc-Bold.otf
+     b5f0d1a190a7f9b43c310a8850630af12553df32c4c050543f9059732d9b4c0a
+   - NotoSansCJKsc-Medium.otf
+     ca094f6b0001fb048ca39ddd797a0cdb0179e1e55c6561e111c49c3e6a61d7b7
+   - NotoSansTC-Regular.otf
+     5bab0cb3c1cf89dde07c4a95a4054b195afbcfe784d69d75c340780712237537
+   - NotoSansTC-Bold.otf
+     55420b259eb119bf5f2a0aadba10cf9d736c12d64ab93e78546d69ef5f43558b
+   - NotoSansTC-Medium.otf
+     bf206dca0975779bac71cb49a037a364156ca98a0c431b1b7d6b29fb8952ac7e
+
+2. Noto Sans KR, version 2.004
+   Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font
+   Name 'Source'. Source is a trademark of Adobe in the United States
+   and/or other countries.
+   License: LICENSE-NotoSansKR.txt
+   Files and SHA-256:
+   - NotoSansKR-Regular.otf
+     69975a0ac8472717870aefeab0a4d52739308d90856b9955313b2ad5e0148d68
+   - NotoSansKR-Bold.otf
+     5a6ceb287ed2fc6cfc6213144ebea68cbd94b20fc9eb873d8486493bf02d9bda
+   - NotoSansKR-Medium.otf
+     b46988ef13e8bac08f3933af686eaf770972994f9b6d335be0184d60169b5431
+
+3. Source Han Serif SC, version 2.003
+   Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font
+   Name 'Source'. Source is a trademark of Adobe in the United States
+   and/or other countries.
+   License: LICENSE-SourceHanSerif.txt
+   Files and SHA-256:
+   - SourceHanSerifSC-Regular.otf
+     78aa7a328fd974df2d688c8a9fd74a33d8334dfa84ab24d9d11efb2ffc464117
+   - SourceHanSerifSC-Medium.otf
+     1d4dc4b757c07034e2412d6edf48f54f94ec7172d4deb3b90a3e4fc9dcb94f5d
+   - SourceHanSerifSC-Heavy.otf
+     d033af54f96530476faed924ab5d5e9e6ef0833495670fd57bab9a7758398048
+
+4. Source Han Serif J, version 2.003
+   Copyright 2017-2024 Adobe (http://www.adobe.com/), with Reserved Font
+   Name 'Source'. Source is a trademark of Adobe in the United States
+   and/or other countries.
+   License: LICENSE-SourceHanSerifJ.txt
+   Files and SHA-256:
+   - SourceHanSerifJ-Regular.otf
+     066dfd35dbcb96f953ebd72eb182169c3cec6b7c0f18be22f1b6e3936ac6ac20
+   - SourceHanSerifJ-Bold.otf
+     ae6cdb0ede937fb1fec5371d352569b7f0c39e3532b0337e1cd0ee0397571467
+   - SourceHanSerifJ-Medium.otf
+     9fdbd146a26155d2b3941d7fde0b9b964ab2a9850b16e7922e5400cf193cad27
+
+Other third-party material
+--------------------------
+No private service SDK, account endpoint, signing key, or paid proprietary
+asset is required by the public source tree. Unity-provided engine modules
+and the font files listed above are the known third-party runtime/build
+dependencies. Any additional asset must retain its own license and notice.

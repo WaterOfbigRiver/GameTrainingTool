@@ -1,0 +1,195 @@
+name: public-validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static public-source checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check whitespace errors in the change
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "origin/${BASE_REF}...HEAD"
+          elif [[ -n "$BEFORE" && "$BEFORE" != "0000000000000000000000000000000000000000" ]]; then
+            git diff --check "$BEFORE" "$HEAD_SHA"
+          else
+            empty_tree="$(git hash-object -t tree /dev/null)"
+            git diff --check "$empty_tree" HEAD
+          fi
+
+      - name: Check shell script syntax
+        run: bash -n build_linux.sh build_windows.sh build_macos.sh build_web.sh
+
+      - name: Validate project structure and public safety
+        shell: python
+        run: |
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import sys
+
+          root = Path.cwd()
+          files = [Path(p) for p in subprocess.check_output(
+              ["git", "ls-files", "-z"]
+          ).decode().split("\0") if p]
+          errors = []
+
+          def require(path):
+              if not (root / path).is_file():
+                  errors.append(f"missing required file: {path}")
+
+          for path in (
+              "LICENSE", "NOTICE", "README.md", "README.en.md", "CHANGELOG.md",
+              "Packages/manifest.json", "Packages/packages-lock.json",
+              "ProjectSettings/ProjectVersion.txt",
+              "Assets/FPS_Training/Boot/BootstrapScene.unity",
+              "Assets/FPS_Training/Boot/BootstrapScene.unity.meta",
+              "docs/USER_GUIDE.zh-CN.md", "docs/USER_GUIDE.en.md",
+          ):
+              require(path)
+
+          for rel in files:
+              parts = rel.parts
+              if any(part in {"Build", "Library", "Logs", "Temp", "Obj", "obj", "UserSettings", ".trae"} for part in parts):
+                  errors.append(f"forbidden tracked path: {rel}")
+              if rel.parts[:1] == ("docs",) and "archive" in rel.parts:
+                  errors.append(f"private archive tracked: {rel}")
+
+          for rel in files:
+              if rel.suffix.lower() != ".json":
+                  continue
+              try:
+                  with (root / rel).open(encoding="utf-8-sig") as stream:
+                      json.load(stream)
+              except Exception as exc:
+                  errors.append(f"invalid JSON {rel}: {exc}")
+
+          version = (root / "ProjectSettings/ProjectVersion.txt").read_text(encoding="utf-8")
+          if "m_EditorVersion: 2022.3.62f3" not in version:
+              errors.append("ProjectVersion.txt is not pinned to 2022.3.62f3")
+
+          settings = (root / "ProjectSettings/ProjectSettings.asset").read_text(encoding="utf-8")
+          passcode = re.search(r"^[ \t]*ps4Passcode:[ \t]*(.*?)[ \t]*$", settings, re.M)
+          if not passcode or passcode.group(1):
+              errors.append("ps4Passcode must exist and be empty")
+
+          build_settings = (root / "ProjectSettings/EditorBuildSettings.asset").read_text(encoding="utf-8")
+          scene_meta = (root / "Assets/FPS_Training/Boot/BootstrapScene.unity.meta").read_text(encoding="utf-8")
+          scene_guid = re.search(r"^guid:\s*([0-9a-f]+)\s*$", scene_meta, re.M)
+          if not scene_guid or scene_guid.group(1) not in build_settings:
+              errors.append("BootstrapScene GUID is not enabled in EditorBuildSettings")
+
+          license_text = (root / "LICENSE").read_text(encoding="utf-8")
+          if "GNU GENERAL PUBLIC LICENSE" not in license_text or "Version 3, 29 June 2007" not in license_text:
+              errors.append("LICENSE is not the GNU GPL version 3 text")
+          for rel in ("README.md", "README.en.md", "NOTICE"):
+              if "GPL-3.0-only" not in (root / rel).read_text(encoding="utf-8"):
+                  errors.append(f"GPL-3.0-only declaration missing: {rel}")
+
+          fonts = Path("Assets/FPS_Training/UI/Resources/Fonts")
+          font_files = sorted((root / fonts).glob("*.otf"))
+          if len(font_files) != 15:
+              errors.append(f"expected 15 bundled OTF files, found {len(font_files)}")
+          for path in font_files:
+              rel = path.relative_to(root)
+              if not (root / (str(rel) + ".meta")).is_file():
+                  errors.append(f"missing font meta: {rel}.meta")
+          for name in (
+              "LICENSE-SourceHanSans.txt", "LICENSE-SourceHanSerif.txt",
+              "LICENSE-SourceHanSerifJ.txt", "LICENSE-NotoSansKR.txt",
+          ):
+              path = root / fonts / name
+              if not path.is_file() or "SIL OPEN FONT LICENSE" not in path.read_text(encoding="utf-8"):
+                  errors.append(f"missing or invalid font license: {fonts / name}")
+
+          private_path = re.compile(r"(?<![A-Za-z0-9])/(?:home|Users)/[^/\s]+|[A-Za-z]:\\Users\\", re.I)
+          private_key = re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")
+          credentialed_url = re.compile(r"https?://[^/\s:@]+:[^/\s@]+@", re.I)
+          assigned_secret = re.compile(
+              r"(?i)\b(?:api[_-]?key|access[_-]?key|client[_-]?secret|password)\s*[:=]\s*['\"][^'\"\s]{16,}['\"]"
+          )
+          binary_suffixes = {".otf", ".ttf", ".png", ".jpg", ".jpeg", ".dll", ".so", ".dylib", ".zip"}
+          for rel in files:
+              if rel.suffix.lower() in binary_suffixes or rel.as_posix().startswith(".github/workflows/"):
+                  continue
+              path = root / rel
+              if path.stat().st_size > 4 * 1024 * 1024:
+                  continue
+              text = path.read_text(encoding="utf-8", errors="ignore")
+              for label, pattern in (
+                  ("private absolute path", private_path),
+                  ("private key", private_key),
+                  ("credentialed URL", credentialed_url),
+                  ("assigned credential", assigned_secret),
+              ):
+                  if pattern.search(text):
+                      errors.append(f"{label} found in {rel}")
+              if "2022.3.45f1" in text:
+                  errors.append(f"obsolete Unity version found in {rel}")
+              if "<public-repository>" in text:
+                  errors.append(f"unresolved public remote placeholder in {rel}")
+
+          markdown_files = [p for p in files if p.suffix.lower() == ".md"]
+          link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          for rel in markdown_files:
+              text = (root / rel).read_text(encoding="utf-8")
+              for target in link_pattern.findall(text):
+                  target = target.strip().split()[0]
+                  if target.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target = target.split("#", 1)[0]
+                  if target and not (root / rel.parent / target).resolve().exists():
+                      errors.append(f"broken relative link in {rel}: {target}")
+
+          if errors:
+              print("Public-source validation failed:", file=sys.stderr)
+              for error in errors:
+                  print(f"- {error}", file=sys.stderr)
+              sys.exit(1)
+          print(f"Static validation passed for {len(files)} tracked files.")
+
+  unity:
+    name: Protected Unity gates and Linux build
+    needs: static
+    if: github.event_name == 'push' && vars.UNITY_SELF_HOSTED_ENABLED == 'true'
+    runs-on: [self-hosted, unity]
+    environment: unity-validation
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run gate A, gate B, and Linux build
+        shell: bash
+        env:
+          UNITY: ${{ vars.UNITY_PATH }}
+        run: |
+          set -euo pipefail
+          : "${UNITY:?Set UNITY_PATH only in the protected repository environment}"
+          test -x "$UNITY"
+          "$UNITY" -batchmode -nographics -quit -projectPath "$GITHUB_WORKSPACE" \
+            -executeMethod FPS_Training.Tests.TestHarness.Run \
+            -logFile "$RUNNER_TEMP/gate-a.log"
+          "$UNITY" -batchmode -nographics -quit -projectPath "$GITHUB_WORKSPACE" \
+            -executeMethod FPS_Training.Boot.BatchTest.TestEntry \
+            -logFile "$RUNNER_TEMP/gate-b.log"
+          bash build_linux.sh
