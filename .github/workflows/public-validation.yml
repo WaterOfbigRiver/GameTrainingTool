@@ -189,7 +189,11 @@ jobs:
           "$UNITY" -batchmode -nographics -quit -projectPath "$GITHUB_WORKSPACE" \
             -executeMethod FPS_Training.Tests.TestHarness.Run \
             -logFile "$RUNNER_TEMP/gate-a.log"
+          grep -Fq '==== 单元测试结果：通过 252 / 失败 0（共 252 条） ====' "$RUNNER_TEMP/gate-a.log"
+          ! grep -Fq '[FAIL]' "$RUNNER_TEMP/gate-a.log"
           "$UNITY" -batchmode -nographics -quit -projectPath "$GITHUB_WORKSPACE" \
             -executeMethod FPS_Training.Boot.BatchTest.TestEntry \
             -logFile "$RUNNER_TEMP/gate-b.log"
+          grep -Fq '测试完成: 通过 54, 失败 0' "$RUNNER_TEMP/gate-b.log"
+          grep -Fq '全面自检完成：失败项 = 0' "$RUNNER_TEMP/gate-b.log"
           bash build_linux.sh
