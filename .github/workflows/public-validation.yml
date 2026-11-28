@@ -36,7 +36,10 @@ jobs:
           fi
 
       - name: Check shell script syntax
-        run: bash -n build_linux.sh build_windows.sh build_macos.sh build_web.sh
+        run: bash -n build_linux.sh build_windows.sh build_macos.sh build_web.sh tests/build_contract_test.sh
+
+      - name: Test build script contracts
+        run: bash tests/build_contract_test.sh
 
       - name: Validate project structure and public safety
         shell: python
