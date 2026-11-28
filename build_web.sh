@@ -35,18 +35,31 @@ LOG="$PROJECT/Build/build_webgl.log"
 mkdir -p "$PROJECT/Build"
 
 # ---- T1 版本注入：构建前把 git 短哈希/当天日期写进 AppVersion.cs，构建后还原源文件 ----
-GIT_HASH="$(git -C "$PROJECT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+GIT_HASH="$(git -C "$PROJECT" rev-parse --short=12 HEAD 2>/dev/null || true)"
+if [[ ! "$GIT_HASH" =~ ^[0-9a-f]{7,40}$ ]]; then
+  echo "错误：无法从 Git HEAD 取得有效短哈希，拒绝生成 unknown 版本。" >&2
+  echo "请在 Git 克隆中运行正式构建；源码 ZIP 仅用于阅读，不作为发布构建依据。" >&2
+  exit 1
+fi
 BUILD_DATE="$(date +%Y-%m-%d)"
 REL_VER="$(grep -o 'SemVer = "[^"]*"' "$PROJECT/Assets/FPS_Training/Data/AppVersion.cs" | cut -d'"' -f2)"
 APPVER="$PROJECT/Assets/FPS_Training/Data/AppVersion.cs"
 APPVER_BAK="$(mktemp)"
 cp "$APPVER" "$APPVER_BAK"
 cleanup() {
-  mv "$APPVER_BAK" "$APPVER" 2>/dev/null || true
-  # T0 注入的 WebGL 专用 csc.rsp 必须清理：桌面端自动引用 UnityWebRequest 模块，残留该文件会因
-  # 路径不存在而让桌面构建失败（MovedFromExtractor 报 FileNotFoundException）。
-  # 连同自动生成的 .meta 一并删除，避免遗留孤儿 meta（Unity 报 "meta exists but asset can't be found"）。
-  rm -f "$PROJECT/Assets/csc.rsp" "$PROJECT/Assets/csc.rsp.meta"
+  status=$?
+  trap - EXIT
+  if [ -f "$APPVER_BAK" ]; then
+    if ! mv "$APPVER_BAK" "$APPVER"; then
+      echo "错误：恢复 AppVersion.cs 失败，备份保留在 $APPVER_BAK" >&2
+      status=1
+    fi
+  fi
+  # 桌面构建不能残留 WebGL 专用模块引用。
+  if ! rm -f "$PROJECT/Assets/csc.rsp" "$PROJECT/Assets/csc.rsp.meta"; then
+    status=1
+  fi
+  exit "$status"
 }
 trap cleanup EXIT
 sed -i \
@@ -69,6 +82,7 @@ if [ ! -f "$WEBGL_UWR" ]; then
 fi
 printf -- '-r:%s\n' "$WEBGL_UWR" > "$PROJECT/Assets/csc.rsp"
 echo "[T0] 注入 csc.rsp -> UnityWebRequest 模块（WebGL 必需）"
+rm -rf "$OUT"
 
 "$UNITY" -batchmode -quit \
   -projectPath "$PROJECT" \
@@ -85,13 +99,32 @@ if grep -q "error CS" "$LOG"; then
   exit 1
 fi
 
-if grep -q "构建失败" "$LOG"; then
+if grep -aq "构建失败" "$LOG" 2>/dev/null; then
   echo "============================================"
   echo "构建失败：BuildPipeline 未成功，详见 $LOG"
   grep -a "构建失败" "$LOG" | head -10
   echo "============================================"
   exit 1
 fi
+
+if [ ! -s "$LOG" ] || ! grep -aFq "[CommandLineBuild] 构建成功：$OUT" "$LOG"; then
+  echo "错误：Unity 日志未确认本次构建成功，拒绝归档，详见 $LOG" >&2
+  exit 1
+fi
+
+chk_fail=0
+[ -s "$OUT/index.html" ] || { echo "[自检] 缺失或为空: $OUT/index.html"; chk_fail=1; }
+for pattern in '*.loader.js' '*.wasm*' '*.data*'; do
+  if [ -z "$(find "$OUT/Build" -maxdepth 1 -type f -name "$pattern" -size +0c -print -quit 2>/dev/null)" ]; then
+    echo "[自检] 缺失或为空: $OUT/Build/$pattern"
+    chk_fail=1
+  fi
+done
+if [ "$chk_fail" -ne 0 ]; then
+  echo "错误：WebGL 产物自检失败，拒绝归档。" >&2
+  exit 1
+fi
+echo "[自检] 通过：index.html、loader、WASM 与 Data 产物齐备"
 
 # ---- T2 产物归档：releases/v<版本>_<日期>_<hash>/，保留最近 2 个稳定包作回滚基线 ----
 REL_DIR="$PROJECT/Build/releases/v${REL_VER}_${BUILD_DATE}_${GIT_HASH}_webgl"

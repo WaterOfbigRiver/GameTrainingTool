@@ -34,7 +34,12 @@ mkdir -p "$PROJECT/Build"
 rm -f "$PROJECT/Assets/csc.rsp" "$PROJECT/Assets/csc.rsp.meta"
 
 # ---- T1 版本注入：与 build_linux.sh / build_windows.sh 同源 ----
-GIT_HASH="$(git -C "$PROJECT" rev-parse --short HEAD 2>/dev/null || echo unknown)"
+GIT_HASH="$(git -C "$PROJECT" rev-parse --short=12 HEAD 2>/dev/null || true)"
+if [[ ! "$GIT_HASH" =~ ^[0-9a-f]{7,40}$ ]]; then
+  echo "错误：无法从 Git HEAD 取得有效短哈希，拒绝生成 unknown 版本。" >&2
+  echo "请在 Git 克隆中运行正式构建；源码 ZIP 仅用于阅读，不作为发布构建依据。" >&2
+  exit 1
+fi
 BUILD_DATE="$(date +%Y-%m-%d)"
 REL_VER="$(grep -o 'SemVer = "[^"]*"' "$PROJECT/Assets/FPS_Training/Data/AppVersion.cs" | cut -d'"' -f2)"
 APPVER="$PROJECT/Assets/FPS_Training/Data/AppVersion.cs"
