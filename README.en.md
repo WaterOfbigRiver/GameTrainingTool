@@ -20,12 +20,16 @@ No public remote has been configured, and this delivery includes no downloadable
 
 | Platform | Build entry point | Status in this public delivery |
 | --- | --- | --- |
-| Linux x86_64 | `build_linux.sh` | Public candidate not yet revalidated; no artifact included |
+| Linux x86_64 | `build_linux.sh` | Candidate `b3bbd95` revalidated locally on 2026-11-25; no downloadable artifact included |
 | Windows x86_64 | `build_windows.sh`, `build_windows.bat` | Not included; no IL2CPP or on-device validation claimed |
 | macOS | `build_macos.sh` | Not included; unsigned, unnotarized, and not device-tested |
 | WebGL | `build_web.sh` | Not included; no browser validation claimed |
 
-Gate A/B, the Linux build, and an actual player run remain to be revalidated on this public copy. Remote CI has not run; the presence of a workflow does not mean tests passed.
+Local revalidation of candidate `b3bbd95`: Gate A passed **252/252** and Gate B passed **54/54**, with zero failures; Gate B field wiring, dependency injection, direct-fire invocation, and comprehensive self-checks passed. The Linux build and artifact checks passed. Under Xvfb with Mesa llvmpipe software rendering, the actual player completed first-run onboarding, main menu, About/version, scenario and loadout selection, countdown/fire, grenade and smoke, pause/resume, results, settings/language, return to menu, and normal exit (code `0`). The session was saved and the debug log reported `ERROR=0`. The only warning was initial virtual-window focus loss; input worked after focus was restored.
+
+Current-build screenshots (1280×720, Xvfb + llvmpipe): [main menu](docs/images/main-menu.png) · [training HUD](docs/images/training.png) · [results](docs/images/results.png) · [About and version](docs/images/about.png).
+
+An independent `git clone --no-local` clean clone reproduced Gate A/B and the Linux build successfully. The player walkthrough and screenshots come from the public working copy and have not yet been repeated in that final clean clone. These are local automated Linux results only; they do not establish physical hardware/GPU, controller, window-manager, or browser compatibility. Remote CI has not run; the presence of a workflow does not mean tests passed.
 
 ## Open from source
 

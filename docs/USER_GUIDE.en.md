@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [简体中文](USER_GUIDE.zh-CN.md)
 
-Applies to version `0.4.5` and Unity `2022.3.62f3`. This guide covers player operations, configuration, and limitations when running from source. The public candidate is still being revalidated; no prebuilt download is included.
+Applies to version `0.4.5` and Unity `2022.3.62f3`. This guide covers player operations, configuration, and limitations when running from source. Public candidate `b3bbd95` completed local automated Linux revalidation on 2026-11-25 under Xvfb with llvmpipe; no prebuilt download is included. This does not establish physical-hardware, controller, browser, or other-platform validation. See the README for the results and [current-build screenshots](../README.en.md#current-delivery-status).
 
 ## 1. Startup and first-run setup
 
