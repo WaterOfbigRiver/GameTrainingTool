@@ -33,7 +33,7 @@ The artifact fixes WebGL score export so a failed browser download no longer wri
 Browser validation boundaries:
 
 - Headless Chrome with SwiftShader passed V1 persistence, V2-V4 diagnostics and fullscreen, W1 pause/resume pointer-lock restoration and view input, W3 result statistics and real CSV/JSON downloads, and the forced-download failure path.
-- Headless Firefox passed V1-V4, the W1 pause/resume/view-input/results flow, and real W3 CSV/JSON downloads. The first `Esc` may only exit fullscreen and require a second `Esc`; after resume, `document.pointerLockElement` may still be `null` even when Unity `cursor.lockState=Locked` and actual RAW/PIXEL view input works. Firefox W1 is therefore recorded only as "core flow passed; stable pointer-lock restoration did not pass."
+- Headless Firefox passed V3 WebGL2, the W1 pause/resume/view-input/results flow, and real W3 CSV/JSON downloads; V1/V2/V4 were not rerun in this clean clone. The first `Esc` may only exit fullscreen and require a second `Esc`; after resume, `document.pointerLockElement` may still be `null` even when Unity `cursor.lockState=Locked` and actual RAW/PIXEL view input works. Firefox W1 is therefore recorded only as "core flow passed; stable pointer-lock restoration did not pass."
 - Dynamic matching-axis changes for Z5 portrait and ultrawide layouts reduced peripheral clipping, but per-View safe-area reflow is incomplete; no claim of zero clipping is made.
 
 These headless-browser/SwiftShader results do not establish hardware-GPU, real-desktop, performance, audio, controller, or all-browser compatibility acceptance. Full browser acceptance remains incomplete.

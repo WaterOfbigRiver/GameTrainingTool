@@ -121,7 +121,7 @@ base 内容包先加载，玩家包按 `dependencies` 拓扑排序；同 ID 的�
 - 当前公开交付未提供 WebGL 包。公开运行源码 `9073008` 已于 2026-11-30 在独立 `git clone --no-local` 干净克隆通过门禁 A **253/253**、门禁 B **54/54**、全面自检 **0 失败**和 Linux/WebGL2 构建；产物为 `v0.4.5+9073008b6bbe`，归档版本、关键文件、版本文件恢复、`csc.rsp(.meta)` 清理和构建后工作树检查通过。Chrome/Firefox 自动化复验边界见下。
 - 浏览器实测边界：
   - Chrome 无头/SwiftShader：V1 持久化、V2-V4 调试与全屏、W1 暂停恢复指针锁和视角输入、W3 结算统计及 CSV/JSON 真实下载、强制下载失败路径均通过。
-  - Firefox 无头：V1-V4、W1 的暂停/继续/视角输入/结算流程、W3 的 CSV/JSON 真实下载通过。首次 `Esc` 可能只退出全屏，需第二次 `Esc`；恢复后 `document.pointerLockElement` 仍可能为 `null`，即使 Unity `cursor.lockState=Locked` 且实际 RAW/PIXEL 视角输入有效。因此 Firefox W1 只能记为“核心流程通过、指针锁稳定恢复未通过”。
+  - Firefox 无头：V3 WebGL2、W1 的暂停/继续/实际视角输入/结算流程、W3 的 CSV/JSON 真实下载通过；V1/V2/V4 未在本次干净克隆复跑。首次 `Esc` 可能只退出全屏，需第二次 `Esc`；恢复后 `document.pointerLockElement` 仍可能为 `null`，即使 Unity `cursor.lockState=Locked` 且实际 RAW/PIXEL 视角输入有效。因此 Firefox W1 只能记为“核心流程通过、指针锁稳定恢复未通过”。
   - Z5 竖屏/超宽屏的动态匹配轴已缓解外围裁切，但逐 View 安全区重排未完成，不能宣称完全不裁切。
 - 上述无头浏览器/SwiftShader 结果不构成硬件 GPU、真实桌面、性能、音频、手柄或全浏览器兼容性验收；完整浏览器验收仍未完成。
 - Windows、macOS、WebGL 的构建入口存在不代表对应平台通过。macOS 产物未签名、未公证；Windows 不默认承诺 IL2CPP。
