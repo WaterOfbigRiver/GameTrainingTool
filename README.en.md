@@ -6,30 +6,45 @@ A local Unity-based FPS aim and tactical training tool. The public edition inclu
 
 ## Features
 
-- Four training modes and multiple built-in scenarios, with scenario selection, loadouts, and training plans.
+- 25 built-in training scenarios and 8 modes, including `skirmish`, with scenario selection, loadouts, and training plans.
 - Shooting, scoring, session history, statistics, diagnostics, pause, results, and settings.
 - Tactical encounters, grenades, smoke, healing items, weapon/skin content packs, and player Mods.
-- Map selection, custom maps, controller input, 14 interface languages, and player language packs.
+- Map selection, custom maps, controller input, 14 interface languages (13 built-in language packs with 513 keys each), and player language packs.
 - A lightweight in-house test framework and batch self-checks; NUnit is not required.
+- Build-script contract tests for version injection, success/failure detection, stale-artifact rejection, and temporary-file restoration.
 
 ## Current delivery status
 
-Version: `0.4.5`. Unity: **2022.3.62f3**.
-
-No public remote has been configured, and this delivery includes no downloadable build. The table separates build entry points from delivered or validated artifacts.
+Version: `0.4.5`. Unity: **2022.3.62f3**. This update is based on public candidate `045c106`, no remote is configured, and this delivery includes no downloadable build. The table separates build entry points from delivered or validated artifacts.
 
 | Platform | Build entry point | Status in this public delivery |
 | --- | --- | --- |
-| Linux x86_64 | `build_linux.sh` | Candidate `b3bbd95` revalidated locally on 2026-11-25; no downloadable artifact included |
+| Linux x86_64 | `build_linux.sh` | Candidate `045c106` revalidated locally in the final clean clone on 2026-11-29; no downloadable artifact included |
 | Windows x86_64 | `build_windows.sh`, `build_windows.bat` | Not included; no IL2CPP or on-device validation claimed |
 | macOS | `build_macos.sh` | Not included; unsigned, unnotarized, and not device-tested |
-| WebGL | `build_web.sh` | Not included; no browser validation claimed |
+| WebGL | `build_web.sh` | Not included; private-workspace WebGL2 validation from 2026-11-30 is described below; a clean-clone build of this updated source remains pending |
 
-Local revalidation of candidate `b3bbd95`: Gate A passed **252/252** and Gate B passed **54/54**, with zero failures; Gate B field wiring, dependency injection, direct-fire invocation, and comprehensive self-checks passed. The Linux build and artifact checks passed. Under Xvfb with Mesa llvmpipe software rendering, the actual player completed first-run onboarding, main menu, About/version, scenario and loadout selection, countdown/fire, grenade and smoke, pause/resume, results, settings/language, return to menu, and normal exit (code `0`). The session was saved and the debug log reported `ERROR=0`. The only warning was initial virtual-window focus loss; input worked after focus was restored.
+### Private-workspace WebGL2 validation (2026-11-30)
 
-Current-build screenshots (1280×720, Xvfb + llvmpipe): [main menu](docs/images/main-menu.png) · [training HUD](docs/images/training.png) · [results](docs/images/results.png) · [About and version](docs/images/about.png).
+The private-workspace validation artifact was `v0.4.5` (Unity 2022.3.62f3, WebGL2) and included uncommitted fixes at build time. It is not a final clean-clone build of public candidate `045c106`. An independent clean-clone build of this updated source remains required.
 
-An independent `git clone --no-local` clean clone reproduced Gate A/B and the Linux build successfully. The player walkthrough and screenshots come from the public working copy and have not yet been repeated in that final clean clone. These are local automated Linux results only; they do not establish physical hardware/GPU, controller, window-manager, or browser compatibility. Remote CI has not run; the presence of a workflow does not mean tests passed.
+The artifact fixes WebGL score export so a failed browser download no longer writes to the IndexedDB virtual filesystem and reports false success. Language-pack export uses a real Blob download, while import uses a hidden `file` input and `FileReader`, with no IndexedDB fallback. `Alt+Enter` is handled by `Assets/Plugins/FPS_Training_WebFullscreen.jslib`, which synchronously requests the canvas Fullscreen API on `keydown`.
+
+Browser validation boundaries:
+
+- Headless Chrome with SwiftShader passed V1 persistence, V2-V4 diagnostics and fullscreen, W1 pause/resume pointer-lock restoration and view input, W3 result statistics and real CSV/JSON downloads, and the forced-download failure path.
+- Headless Firefox passed V1-V4, the W1 pause/resume/view-input/results flow, and real W3 CSV/JSON downloads. The first `Esc` may only exit fullscreen and require a second `Esc`; after resume, `document.pointerLockElement` may still be `null` even when Unity `cursor.lockState=Locked` and actual RAW/PIXEL view input works. Firefox W1 is therefore recorded only as "core flow passed; stable pointer-lock restoration did not pass."
+- Dynamic matching-axis changes for Z5 portrait and ultrawide layouts reduced peripheral clipping, but per-View safe-area reflow is incomplete; no claim of zero clipping is made.
+
+These headless-browser/SwiftShader results do not establish hardware-GPU, real-desktop, performance, audio, controller, or all-browser compatibility acceptance. Full browser acceptance remains incomplete.
+
+### Historical public-candidate Linux revalidation (2026-11-29)
+
+Candidate `045c106` was revalidated in an independent final `git clone --no-local` clean clone: Gate A passed **252/252** and Gate B passed **54/54**, with zero failures; Gate B field wiring, dependency injection, direct-fire invocation, and comprehensive self-checks passed. The Linux build produced `v0.4.5+045c1062be11` and passed artifact checks; `AppVersion.cs` was restored and no `csc.rsp` remained. Under Xvfb with Mesa llvmpipe software rendering, the actual player completed first-run onboarding, main menu, About/version, scenario and loadout selection, countdown/fire, grenade and smoke, pause/resume, results, settings/language, statistics, and CSV/JSON export. Two session records were saved in the isolated profile, the application quit with code `0`, and the debug log reported `ERROR=0`. Xvfb mouse automation showed stale coordinates on the post-training result screen, so statistics export and final normal exit were completed from the main menu after restarting the player; a window-manager close was not used as proof of normal exit.
+
+Screenshots from candidate `045c106` on 2026-11-29 (1280×720, Xvfb + llvmpipe): [main menu](docs/images/main-menu.png) · [training HUD and smoke](docs/images/training.png) · [results](docs/images/results.png) · [About and version](docs/images/about.png).
+
+The player walkthrough and screenshots were completed in the final clean clone. These are local automated Linux results only; they do not establish physical hardware/GPU, controller, window-manager, or browser compatibility. Remote CI has not run; the presence of a workflow does not mean tests passed.
 
 ## Open from source
 
@@ -42,7 +57,7 @@ On Linux, native file dialogs use `zenity` first and fall back to `kdialog`. If 
 
 ## Build
 
-Shell scripts prefer `UNITY`, then probe `$HOME/Unity/Hub/Editor/2022.3.62f3/Editor/Unity`:
+Shell scripts prefer `UNITY`, then probe `$HOME/Unity/Hub/Editor/2022.3.62f3/Editor/Unity`. Formal builds must come from a Git clone: the scripts fail before version injection if HEAD does not provide a valid commit hash, rather than generating `GitHash=unknown`. Source ZIPs are suitable for reading, not as the basis of a formal release build.
 
 ```bash
 UNITY="$HOME/Unity/Hub/Editor/2022.3.62f3/Editor/Unity" bash build_linux.sh
@@ -58,17 +73,18 @@ bash build_web.sh       # Requires WebGL Build Support
 
 On Windows, `build_windows.bat` can also be run from the project root. Set `UNITY` to override the default executable path. The script uses the project's current Scripting Backend.
 
-Serve WebGL output over HTTP(S); opening it through `file://` is not supported:
+The WebGL script clears old output before building and requires both the current Unity success marker and non-empty `index.html`, loader, WASM, and Data files before archiving. It restores `AppVersion.cs` and removes `Assets/csc.rsp(.meta)` on exit. Do not run WebGL and another build concurrently in the same workspace.
 
-```bash
-python3 -m http.server 8080 --directory Build/WebGL
-```
+Serve WebGL output over HTTP(S); do not open the local HTML file directly. WebGL output contains Gzip-compressed `.gz` assets, so the server must return `Content-Encoding: gzip` for them with correct WASM/JavaScript MIME types. A plain static server, including an unmodified `python3 -m http.server`, does not provide those headers and is not a valid preview server.
 
 ## Validation
 
 Run these commands from the project root after closing any Editor instance holding the project:
 
 ```bash
+# Build-script contract tests (do not launch Unity)
+bash tests/build_contract_test.sh
+
 # Gate A: in-house unit test framework
 "$UNITY" -batchmode -nographics -quit -projectPath "$PWD" \
   -executeMethod FPS_Training.Tests.TestHarness.Run -logFile -
@@ -78,7 +94,7 @@ Run these commands from the project root after closing any Editor instance holdi
   -executeMethod FPS_Training.Boot.BatchTest.TestEntry -logFile -
 ```
 
-Failures produce a non-zero exit code. Check that the logged pass count matches the current test total. `.github/workflows/public-validation.yml` adds static checks and an optional Unity job that is disabled by default and restricted to an explicitly enabled, protected self-hosted environment.
+Failures produce a non-zero exit code. Check that the logged pass count matches the current test total. The build-script contract suite currently reports 12 PASS results and does not require a Unity license. `.github/workflows/public-validation.yml` adds static checks, shell syntax and contract tests, plus an optional Unity job that is disabled by default and restricted to an explicitly enabled, protected self-hosted environment.
 
 ## Data and external configuration
 

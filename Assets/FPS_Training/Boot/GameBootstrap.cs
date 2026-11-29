@@ -132,6 +132,39 @@ namespace FPS_Training.Boot
             GameDebugger.Event("Boot", $"Initialize 完成 | 服务就绪: input={_input!=null} controller={_controller!=null} shooting={_shooting!=null} weapon={_weapon!=null} session={_session!=null} spawner={_registry.IsRegistered<ITargetSpawner>()} hud={_registry.IsRegistered<ITrainingHUD>()} nav={_registry.IsRegistered<IViewNavigator>()} | 日志文件: {GameDebugger.LogPath}");
         }
 
+        [System.Serializable]
+        private class BrowserLangPackPayload
+        {
+            public string fileName;
+            public string content;
+            public string error;
+        }
+
+        /// <summary>WebGL 文件选择器读取完成后的回调；成功与失败都反馈到设置页。</summary>
+        public void OnBrowserLangPackLoaded(string payloadJson)
+        {
+            if (!_initialized || string.IsNullOrEmpty(payloadJson)) return;
+            var settings = _registry != null && _registry.IsRegistered<ISettingsPanel>()
+                ? _registry.Resolve<ISettingsPanel>() as SettingsPanelView
+                : null;
+            try
+            {
+                var payload = JsonUtility.FromJson<BrowserLangPackPayload>(payloadJson);
+                if (payload == null || string.IsNullOrEmpty(payload.fileName))
+                    throw new Exception("invalid browser language pack payload");
+                if (!string.IsNullOrEmpty(payload.error)) throw new Exception(payload.error);
+                var safeName = payload.fileName.Replace('\\', '/');
+                var lang = System.IO.Path.GetFileNameWithoutExtension(safeName);
+                var imported = Localization.ImportLangPackFromJson(lang, payload.content ?? "");
+                settings?.HandleBrowserLangPackResult(imported, null);
+            }
+            catch (Exception e)
+            {
+                Debug.LogWarning($"[Localization] WebGL 语言包导入失败: {e.Message}");
+                settings?.HandleBrowserLangPackResult(null, e.Message);
+            }
+        }
+
         // ========== 训练主循环装配 ==========
         private void Start()
         {

@@ -17,6 +17,13 @@ namespace FPS_Training.UI.Views
         private RectTransform _langDropdown;   // 语言下拉列表容器（点按钮展开）
         private GameObject _langBlocker;       // 全屏透明遮罩：点空白关闭下拉
 
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int WebDownload_SaveAs(string fileName, string content);
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern int WebLangPack_OpenFile();
+#endif
+
         private static string LanguageButtonLabel()
         {
             var lang = Localization.CurrentLanguage;
@@ -146,6 +153,16 @@ namespace FPS_Training.UI.Views
             try
             {
                 var lang = Localization.CurrentLanguage;
+#if UNITY_WEBGL && !UNITY_EDITOR
+                var fileName = lang + ".json";
+                if (WebDownload_SaveAs(fileName, Localization.ExportCurrentPack()) != 0)
+                {
+                    ShowStatus(Localization.Tr("已导出语言包") + ": " + fileName);
+                    return;
+                }
+                ShowStatus(Localization.Tr("导出失败") + ": 浏览器下载不可用");
+                return;
+#endif
                 var target = NativeFileDialog.SaveFile(
                     Localization.Tr("导出语言包"), DefaultUserFile(lang + ".json"), "JSON", "json");
                 if (target != null)
@@ -178,6 +195,11 @@ namespace FPS_Training.UI.Views
         {
             try
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                if (WebLangPack_OpenFile() != 0) return;
+                ShowStatus(Localization.Tr("导入失败") + ": 浏览器文件选择器不可用");
+                return;
+#endif
                 var file = NativeFileDialog.OpenFile(Localization.Tr("导入语言包"), "JSON", "json");
                 if (file == null && NativeFileDialog.IsSupported)
                 {
@@ -213,6 +235,16 @@ namespace FPS_Training.UI.Views
             {
                 ShowStatus(Localization.Tr("导入失败") + ": " + e.Message);
             }
+        }
+
+        public void HandleBrowserLangPackResult(string importedLang, string error)
+        {
+            Rebuild();
+            BindSettings(_current);
+            BindCrosshair(_crosshairSvc);
+            ShowStatus(error == null
+                ? Localization.Tr("导入成功") + ": " + importedLang
+                : Localization.Tr("导入失败") + ": " + error);
         }
     }
 }

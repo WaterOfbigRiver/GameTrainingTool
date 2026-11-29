@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [简体中文](USER_GUIDE.zh-CN.md)
 
-Applies to version `0.4.5` and Unity `2022.3.62f3`. This guide covers player operations, configuration, and limitations when running from source. Public candidate `b3bbd95` completed local automated Linux revalidation on 2026-11-25 under Xvfb with llvmpipe; no prebuilt download is included. This does not establish physical-hardware, controller, browser, or other-platform validation. See the README for the results and [current-build screenshots](../README.en.md#current-delivery-status).
+Applies to version `0.4.5` and Unity `2022.3.62f3`. The current source baseline is 25 scenarios and 8 modes, including `skirmish`. The interface supports 14 languages, including 13 built-in language packs with 513 keys each. This update is based on public candidate `045c106`, no remote is configured, and no prebuilt download is included. The 2026-11-29 Linux revalidation came from the final clean clone of that candidate; the 2026-11-30 WebGL2 validation artifact `v0.4.5` came from a private workspace with uncommitted fixes at build time and is not a final public clean-clone build. An independent clean-clone build of this updated source remains required. See the README for [revalidation results and public-candidate screenshots](../README.en.md#current-delivery-status), and section 8 for browser validation boundaries.
 
 ## 1. Startup and first-run setup
 
@@ -48,6 +48,8 @@ Many bindings can be changed in Settings. Defaults include:
 | Fixed shortcuts for the four item slots | `Ctrl+1` / `Ctrl+2` / `Ctrl+3` / `Ctrl+4` |
 | Collapse or expand the inventory bar | `B` |
 | Toggle fullscreen | `Alt+Enter` |
+
+In WebGL, `Assets/Plugins/FPS_Training_WebFullscreen.jslib` handles `Alt+Enter` by synchronously requesting the canvas Fullscreen API during the `keydown` event, preserving user activation.
 
 Semi-automatic weapons fire per click, automatic weapons can be held, and the assault rifle uses three-round bursts. Firing or switching during a reload interrupts it without replenishing ammunition. With no reserve ammunition, switch weapons or use the knife.
 
@@ -103,18 +105,25 @@ The base pack loads first, then player packs in dependency-topological order. La
 
 ### Language packs
 
-Fourteen interface languages are built in. Export the current language pack from Settings and place its JSON in:
+Fourteen interface languages are built in; the 13 built-in language packs contain 513 keys each. Export the current language pack from Settings, or place its JSON in:
 
 ```text
 <Application.persistentDataPath>/Lang/
 ```
 
-The filename becomes the language code, and player translations replace built-in values for matching text keys. Reimport or restart, then check that the language appears in the selector.
+Desktop and Editor builds can import through the native file dialog. WebGL export triggers a real Blob download, while import uses a hidden `file` input and `FileReader` to read local JSON, with no IndexedDB fallback. The filename becomes the language code, and player translations replace built-in values for matching text keys. Reimport or restart, then check that the language appears in the selector.
 
 ## 8. WebGL and platform limitations
 
-- WebGL must be served over HTTP(S), not opened through `file://`. Browsers require a user click on the canvas before pointer lock and audio; `Esc` releases pointer lock.
-- This public delivery includes no WebGL package and claims no browser compatibility validation.
+- WebGL must be served over HTTP(S); do not open the local HTML file directly. Browsers require a user click on the canvas before pointer lock and audio; `Esc` releases pointer lock.
+- WebGL output contains Gzip-compressed `.gz` assets. The preview server must return `Content-Encoding: gzip` for those files and use correct WASM/JavaScript MIME types.
+- WebGL language-pack export uses a real Blob download, while import uses a hidden `file` input and `FileReader` to read local JSON, with no IndexedDB fallback. CSV/JSON score export uses a browser-download bridge; a failed download returns failure and no longer writes to the IndexedDB virtual filesystem or reports false success.
+- This public delivery includes no WebGL package. The private-workspace validation artifact from 2026-11-30 was `v0.4.5` (Unity 2022.3.62f3, WebGL2) and included uncommitted fixes at build time. It is not a final clean-clone build of public candidate `045c106`; an independent clean-clone build of this updated source remains required.
+- Browser validation boundaries:
+  - Headless Chrome with SwiftShader passed V1 persistence, V2-V4 diagnostics and fullscreen, W1 pause/resume pointer-lock restoration and view input, W3 result statistics and real CSV/JSON downloads, and the forced-download failure path.
+  - Headless Firefox passed V1-V4, the W1 pause/resume/view-input/results flow, and real W3 CSV/JSON downloads. The first `Esc` may only exit fullscreen and require a second `Esc`; after resume, `document.pointerLockElement` may still be `null` even when Unity `cursor.lockState=Locked` and actual RAW/PIXEL view input works. Firefox W1 is therefore recorded only as "core flow passed; stable pointer-lock restoration did not pass."
+  - Dynamic matching-axis changes for Z5 portrait and ultrawide layouts reduced peripheral clipping, but per-View safe-area reflow is incomplete; no claim of zero clipping is made.
+- These headless-browser/SwiftShader results do not establish hardware-GPU, real-desktop, performance, audio, controller, or all-browser compatibility acceptance. Full browser acceptance remains incomplete.
 - Build entry points for Windows, macOS, and WebGL do not prove that those platforms passed. macOS output is unsigned and unnotarized; Windows output is not promised to use IL2CPP by default.
 - Controllers, window managers, resolutions, and browsers each require separate testing.
 

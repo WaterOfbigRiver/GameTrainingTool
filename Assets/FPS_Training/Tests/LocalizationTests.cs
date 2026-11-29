@@ -250,6 +250,28 @@ namespace FPS_Training.Tests
             }
         }
 
+        [Test]
+        public void BrowserJsonImport_ValidatesCodeAndOverridesBuiltin()
+        {
+            var originalLanguage = Localization.CurrentLanguage;
+            var originalPack = Localization.ExportPack("en");
+            try
+            {
+                Assert.Throws<System.ArgumentException>(() => Localization.ImportLangPackFromJson("../en", "{}"));
+                Assert.Throws<System.Exception>(() => Localization.ImportLangPackFromJson("en", "{"));
+                const string json = "{\"__name__\":\"English Test\",\"keys\":[\"设置\"],\"values\":[\"Settings Test\"]}";
+                Assert.AreEqual("en", Localization.ImportLangPackFromJson("en", json));
+                Assert.AreEqual("English Test", Localization.LanguageDisplayName("en"));
+                Localization.SetLanguage("en");
+                Assert.AreEqual("Settings Test", Localization.Tr("设置"));
+            }
+            finally
+            {
+                Localization.ImportLangPackFromJson("en", originalPack);
+                Localization.SetLanguage(originalLanguage);
+            }
+        }
+
         private static bool ContainsCjk(string s)
         {
             if (string.IsNullOrEmpty(s)) return false;

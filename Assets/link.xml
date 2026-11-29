@@ -10,6 +10,10 @@
   若后续确需减包，可改成按 type 精确保留（保留反射构造的测试类与所有序列化模型即可）。
 -->
 <linker>
+  <!-- 仅经泛型和运行时使用的 SphereCollider 会被 WebGL 裁剪，导致球图元缺少碰撞体。 -->
+  <assembly fullname="UnityEngine.PhysicsModule">
+    <type fullname="UnityEngine.SphereCollider" preserve="all" />
+  </assembly>
   <assembly fullname="FPS_Training.Boot" preserve="all" />
   <assembly fullname="FPS_Training.Core" preserve="all" />
   <assembly fullname="FPS_Training.Data" preserve="all" />

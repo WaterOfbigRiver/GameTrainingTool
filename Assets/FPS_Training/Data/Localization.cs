@@ -215,16 +215,31 @@ namespace FPS_Training.Data
         public static string ImportLangPackFile(string file)
         {
             var lang = Path.GetFileNameWithoutExtension(file);
-            if (string.IsNullOrEmpty(lang))
-                throw new System.Exception("invalid lang pack file name: " + file);
             var json = File.ReadAllText(file);
+            return ImportLangPackFromJson(lang, json);
+        }
+
+        /// <summary>按语言码导入 JSON 文本，供原生文件与 WebGL 文件选择器共用同一校验路径。</summary>
+        public static string ImportLangPackFromJson(string lang, string json)
+        {
+            if (!IsValidLanguageCode(lang))
+                throw new System.ArgumentException("invalid language code: " + lang);
             if (!LoadPackFromJson(lang, json))
-                throw new System.Exception("invalid lang pack format: " + file);
-            _version++; // 触发已打开页面的懒重建
+                throw new System.Exception("invalid lang pack format: " + lang);
+            _version++;
             return lang;
         }
 
         // ===== 内部 =====
+
+        private static bool IsValidLanguageCode(string lang)
+        {
+            if (string.IsNullOrEmpty(lang) || lang.Length > 32) return false;
+            if (!char.IsLetterOrDigit(lang[0])) return false;
+            foreach (var c in lang)
+                if (!char.IsLetterOrDigit(c) && c != '-' && c != '_') return false;
+            return true;
+        }
 
         private static string GetTranslation(string lang, string key)
         {

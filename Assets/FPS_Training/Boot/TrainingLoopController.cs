@@ -38,6 +38,11 @@ namespace FPS_Training.Boot
     /// </summary>
     public class TrainingLoopController
     {
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [System.Runtime.InteropServices.DllImport("__Internal")]
+        private static extern void WebFullscreen_InstallShortcut();
+#endif
+
         private readonly IServiceRegistry _registry;
         private readonly ScopeController _scope;
         private readonly CombatFeedbackController _combatFeedback;
@@ -108,6 +113,9 @@ namespace FPS_Training.Boot
             // F11「现场快照」：把当前关键状态一次性写进日志。排障时按一下即留下完整现场切片，
             // 无需在几千行 TRACE 里翻找（控制器与进程同生命周期，注册一次即可）。
             GameDebugger.OnSnapshotRequest += DumpSnapshot;
+#if UNITY_WEBGL && !UNITY_EDITOR
+            WebFullscreen_InstallShortcut();
+#endif
         }
 
         /// <summary>
@@ -153,6 +161,8 @@ namespace FPS_Training.Boot
             // 同步倍率到武器服务：弹道抖动/散布角按倍率反向缩放，使屏幕上弹着三角不变（误差不放大）
             _weapon?.SetMagnification(_scope.IsAiming ? Mathf.Max(1f, _scope.CurrentMagnification) : 1f);
             _combatFeedback.Recycle();
+            // WebGL 的 Alt+Enter 由 .jslib 在 keydown 同步请求 Fullscreen API，避免丢失用户激活。
+#if !UNITY_WEBGL
             // Alt+Enter：全屏 ⇄ 窗口（暂停时也可用，解决全屏退不出来）
             if (UnityEngine.Input.GetKeyDown(KeyCode.Return) &&
                 (UnityEngine.Input.GetKey(KeyCode.LeftAlt) || UnityEngine.Input.GetKey(KeyCode.RightAlt)))
@@ -161,6 +171,7 @@ namespace FPS_Training.Boot
                 Screen.fullScreen = fs;
                 GameDebugger.Event("Boot", $"Alt+Enter 切换全屏 -> {fs}");
             }
+#endif
             // 移动 / 视角始终可用：菜单下也能自由走动预览；但暂停时锁定（避免暂停菜单背后仍在移动）。
             // 匕首突进劈砍：鼠标全程自由瞄准（不再锁镜头、不再用手势决定方向）；
             // 突进方向由移动键（WASD）或正前决定，触发由"近战触发键"（默认右键）边沿，见下方近战分支。

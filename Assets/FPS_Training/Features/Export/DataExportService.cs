@@ -79,11 +79,13 @@ namespace FPS_Training.Features.Export
                         LastSavedPath = fileName;
                         return true;
                     }
-                    Debug.LogWarning("[Export] WebGL 浏览器下载未成功，回落到虚拟文件系统（玩家将取不到该文件）");
+                    Debug.LogWarning("[Export] WebGL 浏览器下载未成功；不使用玩家无法取回的虚拟文件系统替代");
+                    return false;
                 }
                 catch (Exception ex)
                 {
-                    Debug.LogWarning($"[Export] WebGL 浏览器下载异常，回落写文件: {ex.Message}");
+                    Debug.LogWarning($"[Export] WebGL 浏览器下载异常: {ex.Message}");
+                    return false;
                 }
             }
 

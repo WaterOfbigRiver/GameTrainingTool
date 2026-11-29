@@ -14,7 +14,7 @@
 #
 #  用法：bash build_web.sh
 #  产物：Build/WebGL/index.html（必须经 http(s) 打开；file:// 直开会被浏览器拦下）
-#        本地预览：python3 -m http.server 8080 --directory Build/WebGL
+#        本地预览：使用为 .gz 返回 Content-Encoding: gzip 的 HTTP 服务器
 # ============================================================================
 set -e
 
@@ -145,7 +145,7 @@ ls -1d "$PROJECT/Build/releases"/v*/ 2>/dev/null \
 echo "============================================"
 echo "WebGL 构建完成：v${REL_VER}+${GIT_HASH}（${BUILD_DATE}）"
 echo "$OUT/index.html"
-echo "本地预览：python3 -m http.server 8080 --directory \"$OUT\""
+echo "本地预览：请使用为 .gz 返回 Content-Encoding: gzip 的 HTTP 服务器"
 echo "归档基线：$REL_DIR"
 echo "构建日志： $LOG"
 echo "============================================"

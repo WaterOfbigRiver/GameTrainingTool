@@ -1,6 +1,44 @@
 # Changelog
 
-本文件只记录公开源码版本。日期采用 ISO 格式，版本号遵循语义化版本。
+本文件记录公开源码版本及明确标注的验证状态。日期采用 ISO 格式，版本号遵循语义化版本。
+
+## [Unreleased]
+
+### Content and localization
+
+- Current source baseline: 25 built-in scenarios across 8 modes, including `skirmish`.
+- The interface supports 14 languages; the localization baseline is 13 built-in language packs with 513 keys each.
+
+### WebGL
+
+- Fix WebGL score export so a failed browser download returns failure instead of writing to the IndexedDB virtual filesystem and reporting false success.
+- Export language packs through real Blob downloads and import them with a hidden `file` input plus `FileReader`; remove the IndexedDB fallback description and behavior.
+- Handle `Alt+Enter` in `Assets/Plugins/FPS_Training_WebFullscreen.jslib` by synchronously requesting the canvas Fullscreen API during `keydown`.
+- Dynamic matching-axis changes for Z5 portrait and ultrawide layouts reduce peripheral clipping, but per-View safe-area reflow remains incomplete; do not claim zero clipping.
+
+### Build and validation
+
+- Require a valid Git HEAD hash before version injection in all four Shell build scripts; non-Git source archives can no longer produce formal `GitHash=unknown` builds.
+- Make the WebGL script reject stale output, require the current Unity success marker and non-empty HTML/loader/WASM/Data artifacts before archiving, and propagate version-file restoration failures while always removing `Assets/csc.rsp(.meta)`.
+- Correct the preview documentation: Gzip WebGL assets require a server that returns `Content-Encoding: gzip`; an unmodified `python3 -m http.server` is not sufficient.
+- Preserve `UnityEngine.SphereCollider` in `Assets/link.xml` after headless Chrome under SwiftShader exposed a stripped collider class and a follow-on null reference. The rebuilt WebGL player contains its radius ICalls and again shows the complete first-run onboarding under WebGL2.
+- Add `tests/build_contract_test.sh` with twelve PASS scenarios covering success, failure, stale-output, missing-module, non-Git, restoration, language-pack download/import, synchronous fullscreen, and `SphereCollider` linker preservation; run it together with shell syntax checks in the public static workflow.
+
+### Validation status
+
+- The current `tests/build_contract_test.sh` reports 12 PASS results. These checks do not establish browser, Windows, macOS, controller, or remote CI acceptance.
+- This update is based on public candidate `045c106`; no remote is configured, and no downloadable build is included.
+- The private-workspace validation artifact from 2026-11-30 was `v0.4.5` (Unity 2022.3.62f3, WebGL2) and included uncommitted fixes at build time. It is not a final clean-clone build of public candidate `045c106`; an independent clean-clone build of this updated source remains pending.
+- Headless Chrome with SwiftShader passed V1 persistence, V2-V4 diagnostics and fullscreen, W1 pause/resume pointer-lock restoration and view input, W3 result statistics and real CSV/JSON downloads, and the forced-download failure path.
+- Headless Firefox passed V1-V4, the W1 pause/resume/view-input/results flow, and real W3 CSV/JSON downloads. The first `Esc` may only exit fullscreen and require a second `Esc`; after resume, `document.pointerLockElement` may still be `null` even when Unity `cursor.lockState=Locked` and actual RAW/PIXEL view input works. Firefox W1 is therefore recorded only as "core flow passed; stable pointer-lock restoration did not pass."
+- These headless-browser/SwiftShader results do not establish hardware-GPU, real-desktop, performance, audio, controller, or all-browser compatibility acceptance. Full browser acceptance remains incomplete.
+
+#### Historical public-candidate validation (2026-11-29)
+
+- On 2026-11-29, public candidate `045c106` passed Gate A **252/252**, Gate B **54/54**, comprehensive self-checks, the Linux build, and the player walkthrough in an independent final `git clone --no-local` clean clone. The Linux artifact was `v0.4.5+045c1062be11`; two isolated session records were saved, CSV/JSON export worked, the application quit with code `0`, and the runtime log reported `ERROR=0`.
+- The final clean-clone screenshots replace the earlier `b3bbd95` images. Post-training Xvfb mouse automation showed stale result-screen coordinates, so statistics export and final normal exit were completed from the main menu after restarting the player; a window-manager close was not counted as normal exit.
+- A temporary invalid C# file exercised the real WebGL compile-failure path: the build returned non-zero, stale output was removed, and `AppVersion.cs` plus `Assets/csc.rsp(.meta)` were restored/cleaned.
+- The real WebGL success build then produced `v0.4.5+045c1062be11` in the final clean clone. Unity confirmed success (198.1 MB, 406.7s); HTML, loader, WASM, Data, and archive `version.json` checks passed, and the tracked worktree was clean after restoring `AppVersion.cs` and removing `Assets/csc.rsp(.meta)`.
 
 ## [0.4.5] - 2026-11-23
 
