@@ -15,7 +15,7 @@ A local Unity-based FPS aim and tactical training tool. The public edition inclu
 
 ## Current delivery status
 
-Version: `0.4.5`. Unity: **2022.3.62f3**. This update is based on public candidate `045c106`, no remote is configured, and this delivery includes no downloadable build. The table separates build entry points from delivered or validated artifacts.
+Version: `0.4.5`. Unity: **2022.3.62f3**. This delivery contains public source only and includes no downloadable build. The table separates build entry points from delivered or validated artifacts.
 
 | Platform | Build entry point | Status in this public delivery |
 | --- | --- | --- |

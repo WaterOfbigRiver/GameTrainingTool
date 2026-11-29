@@ -2,7 +2,7 @@
 
 [Back to README](../README.en.md) · [简体中文](USER_GUIDE.zh-CN.md)
 
-Applies to version `0.4.5` and Unity `2022.3.62f3`. The current source baseline is 25 scenarios and 8 modes, including `skirmish`. The interface supports 14 languages, including 13 built-in language packs with 513 keys each. This update is based on public candidate `045c106`, no remote is configured, and no prebuilt download is included. The 2026-11-29 Linux revalidation came from the final clean clone of that candidate; the 2026-11-30 WebGL2 validation artifact `v0.4.5` came from a private workspace with uncommitted fixes at build time and is not a final public clean-clone build. An independent clean-clone build of this updated source remains required. See the README for [revalidation results and public-candidate screenshots](../README.en.md#current-delivery-status), and section 8 for browser validation boundaries.
+Applies to version `0.4.5` and Unity `2022.3.62f3`. The current source baseline is 25 scenarios and 8 modes, including `skirmish`. The interface supports 14 languages, including 13 built-in language packs with 513 keys each. This delivery contains public source only and includes no prebuilt download. The 2026-11-29 Linux revalidation came from the final clean clone of historical public candidate `045c106`; the 2026-11-30 WebGL2 validation artifact `v0.4.5` came from a private workspace with uncommitted fixes at build time and is not a final public clean-clone build. An independent clean-clone build of this updated source remains required. See the README for [revalidation results and public-candidate screenshots](../README.en.md#current-delivery-status), and section 8 for browser validation boundaries.
 
 ## 1. Startup and first-run setup
 
