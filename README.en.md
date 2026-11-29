@@ -15,18 +15,18 @@ A local Unity-based FPS aim and tactical training tool. The public edition inclu
 
 ## Current delivery status
 
-Version: `0.4.5`. Unity: **2022.3.62f3**. This delivery contains public source only and includes no downloadable build. The table separates build entry points from delivered or validated artifacts.
+Version: `0.4.5`. Unity: **2022.3.62f3**. This delivery contains public source only and includes no downloadable build. Runtime source baseline `9073008` passed Gate A/B, the Linux build, and the WebGL2 build/browser revalidation in an independent `git clone --no-local` clean clone on 2026-11-30. The table separates build entry points from delivered or validated artifacts.
 
 | Platform | Build entry point | Status in this public delivery |
 | --- | --- | --- |
-| Linux x86_64 | `build_linux.sh` | Candidate `045c106` revalidated locally in the final clean clone on 2026-11-29; no downloadable artifact included |
+| Linux x86_64 | `build_linux.sh` | Runtime source `9073008` passed Gate A/B and the Linux build in an independent clean clone on 2026-11-30; no downloadable artifact included |
 | Windows x86_64 | `build_windows.sh`, `build_windows.bat` | Not included; no IL2CPP or on-device validation claimed |
 | macOS | `build_macos.sh` | Not included; unsigned, unnotarized, and not device-tested |
-| WebGL | `build_web.sh` | Not included; private-workspace WebGL2 validation from 2026-11-30 is described below; a clean-clone build of this updated source remains pending |
+| WebGL | `build_web.sh` | Not included; runtime source `9073008` completed the WebGL2 build and Chrome/Firefox automated revalidation in an independent clean clone on 2026-11-30; boundaries below |
 
-### Private-workspace WebGL2 validation (2026-11-30)
+### Public clean-clone WebGL2 validation (2026-11-30)
 
-The private-workspace validation artifact was `v0.4.5` (Unity 2022.3.62f3, WebGL2) and included uncommitted fixes at build time. It is not a final clean-clone build of public candidate `045c106`. An independent clean-clone build of this updated source remains required.
+Runtime source `9073008` passed Gate A **253/253**, Gate B **54/54**, and comprehensive self-checks with **0 failures** in an independent `git clone --no-local` clean clone. Linux and WebGL2 artifacts were `v0.4.5+9073008b6bbe`; archive versions, key files, `AppVersion.cs` restoration, `csc.rsp(.meta)` cleanup, and the post-build worktree check passed. The browser results below came from this clean-clone WebGL2 artifact and do not establish hardware-GPU, real-desktop, or all-browser acceptance.
 
 The artifact fixes WebGL score export so a failed browser download no longer writes to the IndexedDB virtual filesystem and reports false success. Language-pack export uses a real Blob download, while import uses a hidden `file` input and `FileReader`, with no IndexedDB fallback. `Alt+Enter` is handled by `Assets/Plugins/FPS_Training_WebFullscreen.jslib`, which synchronously requests the canvas Fullscreen API on `keydown`.
 
