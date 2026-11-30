@@ -4,6 +4,8 @@
 
 A local Unity-based FPS aim and tactical training tool. The public edition includes the complete feature source, tests, scenes, configuration, content packs, and fonts, with no private backend dependency.
 
+See [Project name](docs/PROJECT_NAME.md) for the repository name and the historical `261018` suffix.
+
 ## Features
 
 - 25 built-in training scenarios and 8 modes, including `skirmish`, with scenario selection, loadouts, and training plans.
@@ -42,7 +44,15 @@ These headless-browser/SwiftShader results do not establish hardware-GPU, real-d
 
 Candidate `045c106` was revalidated in an independent final `git clone --no-local` clean clone: Gate A passed **252/252** and Gate B passed **54/54**, with zero failures; Gate B field wiring, dependency injection, direct-fire invocation, and comprehensive self-checks passed. The Linux build produced `v0.4.5+045c1062be11` and passed artifact checks; `AppVersion.cs` was restored and no `csc.rsp` remained. Under Xvfb with Mesa llvmpipe software rendering, the actual player completed first-run onboarding, main menu, About/version, scenario and loadout selection, countdown/fire, grenade and smoke, pause/resume, results, settings/language, statistics, and CSV/JSON export. Two session records were saved in the isolated profile, the application quit with code `0`, and the debug log reported `ERROR=0`. Xvfb mouse automation showed stale coordinates on the post-training result screen, so statistics export and final normal exit were completed from the main menu after restarting the player; a window-manager close was not used as proof of normal exit.
 
-Screenshots from candidate `045c106` on 2026-11-29 (1280×720, Xvfb + llvmpipe): [main menu](docs/images/main-menu.png) · [training HUD and smoke](docs/images/training.png) · [results](docs/images/results.png) · [About and version](docs/images/about.png).
+Screenshots from candidate `045c106` on 2026-11-29 (1280×720, Xvfb + llvmpipe):
+
+| Main menu | Training HUD and smoke |
+| --- | --- |
+| ![Main menu](docs/images/main-menu.png) | ![Training HUD and smoke](docs/images/training.png) |
+
+| Results | About and version |
+| --- | --- |
+| ![Results](docs/images/results.png) | ![About and version](docs/images/about.png) |
 
 The player walkthrough and screenshots were completed in the final clean clone. These are local automated Linux results only; they do not establish physical hardware/GPU, controller, window-manager, or browser compatibility. Remote CI has not run; the presence of a workflow does not mean tests passed.
 
